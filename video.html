@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Conference</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#f5f5f5;
+            text-align:center;
+        }
+        video{
+            width:80%;
+            max-width:700px;
+            border:3px solid #007bff;
+            border-radius:10px;
+            margin-top:20px;
+        }
+        button{
+            padding:10px 20px;
+            margin:10px;
+            font-size:16px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Video Conference Meeting</h1>
+
+<video id="video" autoplay playsinline></video>
+
+<br>
+
+<button onclick="startVideo()">Start Camera</button>
+<button onclick="stopVideo()">Stop Camera</button>
+
+<script>
+let stream;
+
+async function startVideo() {
+    try {
+        stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: true
+        });
+
+        document.getElementById("video").srcObject = stream;
+    } catch (err) {
+        alert("Camera or microphone access denied.");
+    }
+}
+
+function stopVideo() {
+    if(stream){
+        stream.getTracks().forEach(track => track.stop());
+    }
+}
+</script>
+
+<div class="controls">
+
+<button class="btn btn-success">🎤 Mic</button>
+
+<button class="btn btn-primary">📹 Camera</button>
+
+<button class="btn btn-warning">🖥️ Share Screen</button>
+
+<button class="btn btn-info">💬 Chat</button>
+
+<button class="btn btn-danger">📞 End Call</button>
+
+</div>
+
+</body>
+</html>
